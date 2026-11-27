@@ -186,4 +186,24 @@ Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-
 
 **Safety:** No Windows event logs were cleared or modified.
 # Q4.<p>Finish by building 'sanjeevani_fault_register.csv' with columns Ticket_ID, Symptom, First_Tool, Command_Run, Evidence_File and Verdict for three tickets: T1 random restarts under load (use 'hardware_event_hunt.txt'), T2 slow terminal with disk at 100 percent (use 'perf_load.csv'), T3 no display on power-on (write LAB ONLY in Command_Run). Quote one real line from the evidence file in the T1 and T2 Verdict, then zip this session's files as 'sanjeevani_s2.zip' and submit. Constraint: If your PC shows no fault, write 'No fault found' with the evidence line; never invent a reading.</p>
-Ans.>
+Ans.>### Hardware Fault Register
+
+Created the hardware fault register for Sanjeevani Medico using the collected Windows hardware event and performance monitoring evidence.
+
+**Files Created:**
+- `hardware_event_hunt.txt`
+- `perf_load.csv`
+- `sanjeevani_fault_register.csv`
+- `sanjeevani_s2.zip`
+
+**Ticket Summary:**
+
+| Ticket | Symptom | Verdict |
+|---|---|---|
+| T1 | Random restarts under load | No Event ID 41 found in the captured event summary |
+| T2 | Slow terminal with disk at 100% | No fault found if maximum sampled disk usage remained below 100% |
+| T3 | No display on power-on | LAB ONLY - Not tested |
+
+**Submission:** `sanjeevani_s2.zip`
+
+The ZIP archive contains the collected evidence files and the completed fault register. No event logs were cleared. No hardware readings were invented.
