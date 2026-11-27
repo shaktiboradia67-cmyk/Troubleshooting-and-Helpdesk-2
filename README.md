@@ -151,4 +151,39 @@ The results are documented for the Sanjeevani Medico billing PC as an illustrati
 
 **END OF REPORT**
 # Q3.<p>Run a 30-day hardware event hunt on your own PC and save the result in 'hardware_event_hunt.txt' with `Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name`. On Linux, use `journalctl -k --since "30 days ago" | grep -Ei 'i/o error|mce|hardware error'`. Hint: Kernel-Power 41 means an unclean restart; if nothing is found, write 'Zero events found' under the command. Constraint: Never clear any event log.</p>
+Ans.>### Hardware Event Hunt
+
+**Monitoring Period:** Last 30 days  
+**Operating System:** Windows  
+**Output File:** `hardware_event_hunt.txt`
+
+**Command Used:**
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='System';ProviderName='disk','Microsoft-Windows-WHEA-Logger','Microsoft-Windows-Kernel-Power';StartTime=(Get-Date).AddDays(-30)} -ErrorAction SilentlyContinue | Group-Object ProviderName,Id | Select-Object Count,Name
+```
+
+**Observed Results:**
+
+| Event Provider | Event ID | Count |
+|---|---:|---:|
+| Kernel-Power | 521 | 14 |
+| Kernel-Power | 105 | 27 |
+| Kernel-Power | 125 | 7 |
+| Kernel-Power | 577 | 7 |
+| Kernel-Power | 109 | 7 |
+| Kernel-Power | 578 | 3 |
+| Kernel-Power | 566 | 127 |
+| Kernel-Power | 507 | 43 |
+| Kernel-Power | 506 | 43 |
+| Kernel-Power | 107 | 38 |
+| Kernel-Power | 42 | 38 |
+| Kernel-Power | 187 | 38 |
+| Kernel-Power | 172 | 4 |
+
+**Total Events:** 396
+
+**Observation:** Multiple Kernel-Power events were recorded. These event IDs do not by themselves confirm hardware failure. Event ID 41 is commonly associated with an unexpected restart; it was not present in the supplied results. No disk or WHEA events appeared in the supplied output.
+
+**Safety:** No Windows event logs were cleared or modified.
+# Q4.<p>Finish by building 'sanjeevani_fault_register.csv' with columns Ticket_ID, Symptom, First_Tool, Command_Run, Evidence_File and Verdict for three tickets: T1 random restarts under load (use 'hardware_event_hunt.txt'), T2 slow terminal with disk at 100 percent (use 'perf_load.csv'), T3 no display on power-on (write LAB ONLY in Command_Run). Quote one real line from the evidence file in the T1 and T2 Verdict, then zip this session's files as 'sanjeevani_s2.zip' and submit. Constraint: If your PC shows no fault, write 'No fault found' with the evidence line; never invent a reading.</p>
 Ans.>
